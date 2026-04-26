@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quickdraw Match</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="game-app">
+
+    <header id="stats-panel">
+        <div class="stat-box">
+            <span class="label">РАХУНОК:</span>
+            <span id="ui-score" class="value text-green">$0</span>
+        </div>
+        <div class="stat-box">
+            <span class="label">РІВЕНЬ:</span>
+            <span id="ui-level" class="value">1</span>
+        </div>
+        <div class="stat-box">
+            <span class="label">ЧАС ВОРОГА:</span>
+            <span id="ui-enemy-time" class="value">0.80с</span>
+        </div>
+    </header>
+
+    <!-- Обгортка арени + всі оверлеї всередині неї -->
+    <div id="arena-wrap">
+
+        <main id="arena">
+            <div class="scenery sun"></div>
+            <div class="scenery mountain"></div>
+            <div class="scenery cactus cactus-1"></div>
+            <div class="scenery cactus cactus-2"></div>
+
+            <div id="tbar" class="hidden"><div id="ttrack"><div id="tfill"></div></div></div>
+            <div id="ui-message" class="message-overlay hidden"></div>
+
+            <div id="character" class="hidden">
+                <div class="char-speech hidden" id="char-speech">FIRE!</div>
+                <div class="char-hat" id="char-hat"></div>
+                <div class="char-head">
+                    <div class="char-eyes hidden" id="char-eyes"></div>
+                </div>
+                <div class="char-body" id="char-body">
+                    <div class="char-gun hidden" id="char-gun"></div>
+                </div>
+                <div class="char-legs" id="char-legs"></div>
+            </div>
+        </main>
+
+        <img id="crosshair" src="img/aim_2.png" alt="">
+
+        <!-- INTRO OVERLAY -->
+        <div id="intro-overlay">
+            <h1>⚔ DUEL ⚔</h1>
+            <p class="intro-sub">
+                Коли побачиш <strong>FIRE!</strong> — тисни на ворога ШВИДКО.<br>
+                Натиснеш раніше — <strong>фальстарт</strong>. Запізнишся — <strong>смерть</strong>.
+            </p>
+            <button class="obtn" id="btn-intro-start">РОЗПОЧАТИ КАР'ЄРУ</button>
+        </div>
+
+        <!-- RESULT OVERLAY -->
+        <div id="overlay">
+            <div id="ov-title"></div>
+            <div id="ov-msg"></div>
+            <div id="ov-earned"></div>
+            <button class="obtn" id="btn-next">НАСТУПНИЙ РАУНД →</button>
+            <button class="obtn" id="btn-restart">ГРАТИ ЗНОВУ</button>
+        </div>
+
+    </div><!-- /arena-wrap -->
+
+    <!-- btn-action збережено для JS але схований -->
+    <button id="btn-action" style="display:none"></button>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
